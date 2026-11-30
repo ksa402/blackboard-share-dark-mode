@@ -92,13 +92,13 @@
             (doc.head || doc.documentElement).appendChild(styleTag);
           }
 
-          const cssContent = `
+          const buildFrameCss = (filter) => `
             /* 1. Invert ONLY the presentation slide or whiteboard page */
             section.PSPDFKit-Page,
             section[class*="PSPDFKit-Page"],
             div[class*="PSPDFKit-Page"],
             [data-page-index] {
-              filter: ${filterStr} !important;
+              filter: ${filter} !important;
               transition: filter 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
             }
 
@@ -124,6 +124,7 @@
               filter: none !important;
             }
           `;
+          const cssContent = buildFrameCss(filterStr);
 
           if (styleTag.textContent !== cssContent) {
             styleTag.textContent = cssContent;
@@ -149,8 +150,9 @@
                   currentStyle.id = 'bb-dm-iframe-style';
                   (doc.head || doc.documentElement).appendChild(currentStyle);
                 }
-                if (currentStyle.textContent !== cssContent) {
-                  currentStyle.textContent = cssContent;
+                const latestCss = buildFrameCss(currentFilter);
+                if (currentStyle.textContent !== latestCss) {
+                  currentStyle.textContent = latestCss;
                 }
                 const currentPages = doc.querySelectorAll('section.PSPDFKit-Page, section[class*="PSPDFKit-Page"], [data-page-index]');
                 currentPages.forEach((p) => {
@@ -275,6 +277,12 @@
     }
 
     btn.style.display = 'inline-flex';
+
+    // Rewriting the icon is a DOM change that the page observer sees, so only do it on a real change
+    const shown = state.enabled ? 'on' : 'off';
+    if (btn.dataset.state === shown) return;
+    btn.dataset.state = shown;
+
     if (state.enabled) {
       btn.classList.add('active');
       btn.setAttribute('title', 'Disable Screen Dark Mode (Alt+Shift+D)');
@@ -516,7 +524,7 @@
   // (Screen Share <-> Presentation Files <-> Whiteboard <-> Re-sharing)
   let watchdogTimer = null;
   function startWatchdog() {
-    if (watchdogTimer) clearInterval(watchdogTimer);
+    if (watchdogTimer) return;
     watchdogTimer = setInterval(() => {
       if (state.enabled) {
         const filterStr = getFilterString(state.mode, state.brightness, state.contrast);

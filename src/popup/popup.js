@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const arrowIcon = fineTuningHeader.querySelector('.arrow-icon');
 
   const DEFAULTS = {
-    enabled: true,
+    enabled: false,
     mode: 'smart',
     brightness: 95,
     contrast: 95,
@@ -118,7 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   resetBtn.addEventListener('click', () => {
-    broadcastSettings(DEFAULTS);
+    // Reset the look only; leave dark mode on or off as the user has it
+    const appearance = { ...DEFAULTS };
+    delete appearance.enabled;
+    broadcastSettings(appearance);
     loadSettings();
     checkTabStatus();
   });

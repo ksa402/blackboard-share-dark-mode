@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Blackboard Screen Share Dark Mode",
   "version": "1.0.8",
-  "description": "Apply smart dark mode to instructor's screen & shared files in Blackboard Collaborate Ultra. Support: buymeacoffee.com/hxh3mk",
+  "description": "Apply smart dark mode to instructor's screen & shared files in Blackboard Collaborate Ultra. Support: buymeacoffee.com/ksa402",
   "permissions": [
     "storage",
     "activeTab"
