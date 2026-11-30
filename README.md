@@ -17,6 +17,7 @@ Dark mode for the instructor's screen share, slides and whiteboard in Blackboard
 
 ## Features
 
+- One shared design in Arabic and English, light or dark with your system
 - Darkens only the shared content, leaving the rest of the interface unchanged
 - Three filter modes: smart invert, pure invert and monochrome
 - Brightness and contrast sliders
@@ -57,10 +58,12 @@ Settings stay in your browser. The extension makes no network requests of its ow
 ```text
 src/                 # the extension itself
 ├── manifest.json
+├── _locales/        # store name and description translations
 ├── background/      # background service worker
 ├── content/         # scripts and styles that run on the page
 ├── icons/           # extension icons
 ├── popup/           # toolbar popup
+└── shared/          # the design and code every popup shares
 store/               # Chrome Web Store images
 tools/package.py     # builds the store upload
 ```

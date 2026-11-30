@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Blackboard Screen Share Dark Mode",
-  "version": "1.0.9",
-  "description": "Apply smart dark mode to instructor's screen & shared files in Blackboard Collaborate Ultra. Support: buymeacoffee.com/ksa402",
+  "default_locale": "en",
+  "name": "__MSG_appName__",
+  "version": "1.1.0",
+  "description": "__MSG_appDesc__",
   "permissions": ["storage", "activeTab"],
   "host_permissions": ["*://*.bbcollab.com/*", "*://*.blackboard.com/*"],
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "Blackboard Screen Share Dark Mode",
+    "default_title": "__MSG_appName__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

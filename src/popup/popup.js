@@ -2,141 +2,126 @@
  * Blackboard Screen Share Dark Mode: toolbar popup logic.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  const enableToggle = document.getElementById('enable-toggle');
-  const modeRadios = document.querySelectorAll('input[name="filterMode"]');
-  const brightnessSlider = document.getElementById('brightness-slider');
-  const brightnessVal = document.getElementById('brightness-val');
-  const contrastSlider = document.getElementById('contrast-slider');
-  const contrastVal = document.getElementById('contrast-val');
-  const quickBtnToggle = document.getElementById('quick-btn-toggle');
-  const statusDot = document.getElementById('status-dot');
-  const statusText = document.getElementById('status-text');
-  const resetBtn = document.getElementById('reset-btn');
-  const fineTuningHeader = document.getElementById('fine-tuning-header');
-  const fineTuningPanel = document.getElementById('fine-tuning-panel');
-  const arrowIcon = fineTuningHeader.querySelector('.arrow-icon');
+const WORDS = {
+  ar: {
+    title: 'الوضع الداكن للعرض',
+    purpose: 'Blackboard Collaborate Ultra',
+    enable: 'تفعيل الوضع الداكن',
+    enableHint: 'يطبَّق على شاشة المحاضر والملفات المشاركة فقط',
+    filter: 'نمط الألوان',
+    smart: 'عكس ذكي',
+    smartHint: 'خلفية داكنة مع إبقاء ألوان الصور طبيعية',
+    invert: 'عكس كامل',
+    invertHint: 'يعكس كل ألوان العرض',
+    mono: 'أبيض وأسود',
+    monoHint: 'تباين عالٍ لقراءة الشرائح وملفات PDF',
+    tune: 'السطوع والتباين',
+    brightness: 'السطوع',
+    contrast: 'التباين',
+    quickButton: 'زر سريع داخل الصفحة',
+    shortcut: 'الاختصار',
+    reset: 'إعادة الضبط',
+    stateOn: 'الوضع الداكن يعمل على العرض',
+    stateOff: 'يوجد عرض، والوضع الداكن متوقف',
+    stateWaiting: 'بانتظار مشاركة الشاشة',
+    stateAway: 'افتح محاضرة في Collaborate',
+  },
+  en: {
+    title: 'Screen Share Dark Mode',
+    purpose: 'Blackboard Collaborate Ultra',
+    enable: 'Dark mode',
+    enableHint: 'Applies to the shared screen and files only',
+    filter: 'Colour style',
+    smart: 'Smart invert',
+    smartHint: 'Dark background, pictures keep natural colours',
+    invert: 'Full invert',
+    invertHint: 'Inverts every colour in the shared content',
+    mono: 'Black and white',
+    monoHint: 'High contrast for slides and PDFs',
+    tune: 'Brightness and contrast',
+    brightness: 'Brightness',
+    contrast: 'Contrast',
+    quickButton: 'Quick button on the page',
+    shortcut: 'Shortcut',
+    reset: 'Reset look',
+    stateOn: 'Dark mode is on for the shared content',
+    stateOff: 'Something is shared, dark mode is off',
+    stateWaiting: 'Waiting for a screen share',
+    stateAway: 'Open a Collaborate session',
+  },
+};
 
-  const DEFAULTS = {
-    enabled: false,
-    mode: 'smart',
-    brightness: 95,
-    contrast: 95,
-    showQuickButton: true,
+const DEFAULTS = { enabled: false, mode: 'smart', brightness: 95, contrast: 95, showQuickButton: true };
+
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id);
+  const modes = document.querySelectorAll('input[name="filterMode"]');
+  const sliders = ['brightness', 'contrast'];
+  let stateKey = 'stateAway';
+
+  const showState = () => {
+    $('state-text').textContent = UI.t(stateKey);
+    $('state').dataset.state = stateKey === 'stateOn' ? 'on' : stateKey === 'stateOff' ? 'warn' : 'idle';
   };
 
-  // 1. Send settings update to content script in active tab
-  function broadcastSettings(updatedSettings) {
-    chrome.storage.local.set(updatedSettings, () => {
-      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-        if (tabs[0]?.id) {
-          chrome.tabs
-            .sendMessage(tabs[0].id, {
-              action: 'updateSettings',
-              settings: updatedSettings,
-            })
-            .catch(() => {
-              // Tab is not a Collaborate session, ignore
-            });
-        }
+  const withActiveTab = (callback) => {
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => callback(tabs[0]?.id));
+  };
+
+  function save(settings) {
+    chrome.storage.local.set(settings, () => {
+      withActiveTab((tab) => {
+        if (!tab) return;
+        chrome.tabs.sendMessage(tab, { action: 'updateSettings', settings }, () => {
+          void chrome.runtime.lastError; // the tab may not be a Collaborate session
+          checkTab();
+        });
       });
     });
   }
 
-  // 2. Load stored settings into popup UI
-  function loadSettings() {
+  function load() {
     chrome.storage.local.get(DEFAULTS, (settings) => {
-      enableToggle.checked = settings.enabled;
-
-      modeRadios.forEach((radio) => {
-        radio.checked = radio.value === settings.mode;
+      $('enable-toggle').checked = settings.enabled;
+      modes.forEach((radio) => (radio.checked = radio.value === settings.mode));
+      sliders.forEach((name) => {
+        $(`${name}-slider`).value = settings[name];
+        $(`${name}-val`).textContent = `${settings[name]}%`;
       });
-
-      brightnessSlider.value = settings.brightness;
-      brightnessVal.textContent = `${settings.brightness}%`;
-
-      contrastSlider.value = settings.contrast;
-      contrastVal.textContent = `${settings.contrast}%`;
-
-      quickBtnToggle.checked = settings.showQuickButton;
+      $('quick-btn-toggle').checked = settings.showQuickButton;
     });
   }
 
-  // 3. Query active tab for screen share status
-  function checkTabStatus() {
-    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      if (!tabs[0]?.id) {
-        updateStatusDisplay(false, false);
-        return;
-      }
-
-      chrome.tabs.sendMessage(tabs[0].id, { action: 'getStatus' }, (response) => {
-        if (chrome.runtime.lastError || !response) {
-          // Content script not loaded on this tab
-          statusDot.className = 'status-dot inactive';
-          statusText.textContent = 'Not in session';
-          return;
-        }
-
-        updateStatusDisplay(response.isSharing, response.enabled);
+  function checkTab() {
+    withActiveTab((tab) => {
+      if (!tab) return;
+      chrome.tabs.sendMessage(tab, { action: 'getStatus' }, (response) => {
+        if (chrome.runtime.lastError || !response) stateKey = 'stateAway';
+        else if (!response.isSharing) stateKey = 'stateWaiting';
+        else stateKey = response.enabled ? 'stateOn' : 'stateOff';
+        showState();
       });
     });
   }
 
-  function updateStatusDisplay(isSharing, isEnabled) {
-    if (isSharing) {
-      statusDot.className = 'status-dot active';
-      statusText.textContent = isEnabled ? 'Dark Mode Active 🌙' : 'Presentation Active';
-    } else {
-      statusDot.className = 'status-dot inactive';
-      statusText.textContent = 'Waiting for Share';
-    }
-  }
-
-  // Event Listeners
-  enableToggle.addEventListener('change', () => {
-    broadcastSettings({ enabled: enableToggle.checked });
-    checkTabStatus();
-  });
-
-  modeRadios.forEach((radio) => {
-    radio.addEventListener('change', () => {
-      if (radio.checked) {
-        broadcastSettings({ mode: radio.value });
-      }
+  $('enable-toggle').addEventListener('change', (e) => save({ enabled: e.target.checked }));
+  modes.forEach((radio) => radio.addEventListener('change', () => save({ mode: radio.value })));
+  sliders.forEach((name) => {
+    $(`${name}-slider`).addEventListener('input', (e) => {
+      $(`${name}-val`).textContent = `${e.target.value}%`;
+      save({ [name]: Number(e.target.value) });
     });
   });
-
-  brightnessSlider.addEventListener('input', () => {
-    brightnessVal.textContent = `${brightnessSlider.value}%`;
-    broadcastSettings({ brightness: parseInt(brightnessSlider.value, 10) });
+  $('quick-btn-toggle').addEventListener('change', (e) => save({ showQuickButton: e.target.checked }));
+  $('reset-btn').addEventListener('click', () => {
+    // reset the look only; dark mode stays on or off as the user has it
+    const look = { ...DEFAULTS };
+    delete look.enabled;
+    save(look);
+    load();
   });
 
-  contrastSlider.addEventListener('input', () => {
-    contrastVal.textContent = `${contrastSlider.value}%`;
-    broadcastSettings({ contrast: parseInt(contrastSlider.value, 10) });
-  });
-
-  quickBtnToggle.addEventListener('change', () => {
-    broadcastSettings({ showQuickButton: quickBtnToggle.checked });
-  });
-
-  resetBtn.addEventListener('click', () => {
-    // Reset the look only; leave dark mode on or off as the user has it
-    const appearance = { ...DEFAULTS };
-    delete appearance.enabled;
-    broadcastSettings(appearance);
-    loadSettings();
-    checkTabStatus();
-  });
-
-  // Accordion toggle for fine-tuning
-  fineTuningHeader.addEventListener('click', () => {
-    const isHidden = fineTuningPanel.classList.toggle('hidden');
-    arrowIcon.classList.toggle('collapsed', isHidden);
-  });
-
-  // Initial load
-  loadSettings();
-  checkTabStatus();
+  UI.start(WORDS, showState);
+  load();
+  checkTab();
 });

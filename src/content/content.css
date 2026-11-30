@@ -75,42 +75,54 @@ div[class*='PSPDFKit-Annotation'],
   filter: none !important;
 }
 
-/* 5. On-Screen Quick Toggle Button */
+/* 5. The quick button and the message: the same colours and shapes as the toolbar popup */
+.bb-dm-quick-btn,
+.bb-dm-toast {
+  --bb-surface: #ffffff;
+  --bb-ink: #171a21;
+  --bb-line: #e1e4ea;
+  --bb-accent: #454c7b;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bb-dm-quick-btn,
+  .bb-dm-toast {
+    --bb-surface: #1c1e25;
+    --bb-ink: #eceef3;
+    --bb-line: #333744;
+  }
+}
+
 .bb-dm-quick-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   width: 36px !important;
   height: 36px !important;
-  border-radius: 50% !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  background-color: rgba(30, 30, 30, 0.85) !important;
-  color: #fff !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--bb-line) !important;
+  background-color: var(--bb-surface) !important;
+  color: var(--bb-ink) !important;
   cursor: pointer !important;
   margin: 0 4px !important;
   padding: 0 !important;
-  outline: none !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
-  backdrop-filter: blur(4px) !important;
-  transition: all 0.2s ease !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
   z-index: 10000 !important;
 }
 
 .bb-dm-quick-btn:hover {
-  background-color: rgba(55, 55, 55, 0.95) !important;
-  transform: scale(1.08) !important;
-  border-color: rgba(255, 255, 255, 0.4) !important;
+  filter: brightness(1.1) !important;
 }
 
-.bb-dm-quick-btn:active {
-  transform: scale(0.95) !important;
+.bb-dm-quick-btn:focus-visible {
+  outline: 2px solid var(--bb-accent) !important;
+  outline-offset: 2px !important;
 }
 
 .bb-dm-quick-btn.active {
-  background-color: #6366f1 !important; /* Indigo accent */
+  background-color: var(--bb-accent) !important;
+  border-color: var(--bb-accent) !important;
   color: #ffffff !important;
-  border-color: #818cf8 !important;
-  box-shadow: 0 0 12px rgba(99, 102, 241, 0.5) !important;
 }
 
 .bb-dm-quick-btn svg {
@@ -126,55 +138,48 @@ div[class*='PSPDFKit-Annotation'],
   top: 75px !important;
   right: 20px !important;
   z-index: 2147483647 !important;
-  box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.25) !important;
   touch-action: none !important;
   user-select: none !important;
 }
 
-/* 7. Toast Notification on Screen */
+/* 7. Message on screen */
 .bb-dm-toast {
   position: fixed !important;
   bottom: 80px !important;
   left: 50% !important;
-  transform: translateX(-50%) translateY(20px) !important;
-  background-color: rgba(20, 20, 25, 0.92) !important;
-  color: #ffffff !important;
-  padding: 10px 20px !important;
-  border-radius: 30px !important;
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.2px !important;
-  direction: ltr !important;
+  transform: translateX(-50%) !important;
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.1) !important;
-  backdrop-filter: blur(8px) !important;
+  padding: 10px 16px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--bb-line) !important;
+  background: var(--bb-surface) !important;
+  color: var(--bb-ink) !important;
+  font:
+    600 13px 'Segoe UI',
+    system-ui,
+    Tahoma,
+    sans-serif !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
   z-index: 999999 !important;
   opacity: 0 !important;
   pointer-events: none !important;
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28) !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.bb-dm-toast::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8a8f9c;
+}
+
+.bb-dm-toast.is-on::before {
+  background: #7d86c4;
 }
 
 .bb-dm-toast.show {
   opacity: 1 !important;
-  transform: translateX(-50%) translateY(0) !important;
-}
-
-.bb-dm-toast .toast-icon {
-  font-size: 18px !important;
-  line-height: 1 !important;
 }

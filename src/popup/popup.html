@@ -1,142 +1,92 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" data-product="blackboard">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
     <title>Screen Share Dark Mode</title>
-    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="../shared/ui.css" />
   </head>
   <body>
-    <div class="container">
-      <!-- Header -->
-      <header class="header">
-        <div class="logo-wrap">
-          <div class="logo-icon">🌙</div>
-          <div>
-            <h1 class="title">Screen Dark Mode</h1>
-            <p class="subtitle">Blackboard Collaborate Ultra</p>
-          </div>
-        </div>
-        <div class="status-pill" id="status-pill">
-          <span class="status-dot" id="status-dot"></span>
-          <span class="status-text" id="status-text">Checking...</span>
-        </div>
-      </header>
-
-      <!-- Main Toggle -->
-      <div class="main-toggle-card">
-        <div class="toggle-info">
-          <span class="toggle-title">Enable Dark Mode</span>
-          <span class="toggle-desc">Invert instructor's screen & shared files</span>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="enable-toggle" />
-          <span class="slider"></span>
-        </label>
+    <header class="head">
+      <img src="../icons/icon128.png" alt="" />
+      <div>
+        <h1 data-t="title"></h1>
+        <p data-t="purpose"></p>
       </div>
+      <button class="lang" type="button" data-ui="lang"></button>
+    </header>
 
-      <!-- Mode Selector -->
-      <div class="section">
-        <label class="section-label">Filter Mode</label>
-        <div class="mode-grid">
-          <!-- Smart Mode -->
-          <label class="mode-card" data-mode="smart">
-            <input type="radio" name="filterMode" value="smart" checked />
-            <div class="mode-card-content">
-              <div class="mode-icon">✨</div>
-              <div class="mode-text-wrap">
-                <div class="mode-name">Smart Invert <span class="badge-recommended">Recommended</span></div>
-                <div class="mode-desc">Dark background while preserving images and natural colors</div>
-              </div>
-            </div>
+    <div class="state" id="state" data-state="idle" role="status"><p id="state-text"></p></div>
+
+    <main>
+      <section>
+        <label class="row">
+          <span><strong data-t="enable"></strong><small data-t="enableHint"></small></span>
+          <input class="switch" type="checkbox" id="enable-toggle" />
+        </label>
+      </section>
+
+      <section>
+        <h2 data-t="filter"></h2>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="filterMode" value="smart" />
+            <span><strong data-t="smart"></strong><small data-t="smartHint"></small></span>
           </label>
-
-          <!-- Pure Invert -->
-          <label class="mode-card" data-mode="invert">
+          <label class="choice">
             <input type="radio" name="filterMode" value="invert" />
-            <div class="mode-card-content">
-              <div class="mode-icon">🔄</div>
-              <div class="mode-text-wrap">
-                <div class="mode-name">Pure Invert</div>
-                <div class="mode-desc">Direct 100% color inversion across all screen elements</div>
-              </div>
-            </div>
+            <span><strong data-t="invert"></strong><small data-t="invertHint"></small></span>
           </label>
-
-          <!-- Monochrome Mode -->
-          <label class="mode-card" data-mode="monochrome">
+          <label class="choice">
             <input type="radio" name="filterMode" value="monochrome" />
-            <div class="mode-card-content">
-              <div class="mode-icon">📄</div>
-              <div class="mode-text-wrap">
-                <div class="mode-name">Monochrome / Grayscale</div>
-                <div class="mode-desc">High contrast black & white, ideal for reading slides and PDFs</div>
-              </div>
-            </div>
+            <span><strong data-t="mono"></strong><small data-t="monoHint"></small></span>
           </label>
         </div>
-      </div>
+      </section>
 
-      <!-- Fine Tuning (Sliders) -->
-      <div class="section">
-        <div class="section-header-toggle" id="fine-tuning-header">
-          <span class="section-label">Fine Tuning (Brightness & Contrast)</span>
-          <span class="arrow-icon">▾</span>
+      <details>
+        <summary data-t="tune"></summary>
+        <div>
+          <label class="slider">
+            <span data-t="brightness"></span><output id="brightness-val"></output>
+            <input type="range" id="brightness-slider" min="60" max="120" />
+          </label>
+          <label class="slider">
+            <span data-t="contrast"></span><output id="contrast-val"></output>
+            <input type="range" id="contrast-slider" min="70" max="130" />
+          </label>
         </div>
-        <div class="fine-tuning-panel" id="fine-tuning-panel">
-          <div class="slider-row">
-            <div class="slider-label">
-              <span>Brightness</span>
-              <span class="slider-val" id="brightness-val">95%</span>
-            </div>
-            <input type="range" id="brightness-slider" min="60" max="120" value="95" class="range-input" />
-          </div>
+      </details>
 
-          <div class="slider-row">
-            <div class="slider-label">
-              <span>Contrast</span>
-              <span class="slider-val" id="contrast-val">95%</span>
-            </div>
-            <input type="range" id="contrast-slider" min="70" max="130" value="95" class="range-input" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Settings & Quick Button Toggle -->
-      <div class="settings-row">
-        <span>Show on-screen quick toggle button</span>
-        <label class="mini-switch">
-          <input type="checkbox" id="quick-btn-toggle" checked />
-          <span class="mini-slider"></span>
+      <section>
+        <label class="row">
+          <span><strong data-t="quickButton"></strong></span>
+          <input class="switch" type="checkbox" id="quick-btn-toggle" />
         </label>
-      </div>
-
-      <!-- Support / Buy Me a Coffee -->
-      <a
-        href="https://buymeacoffee.com/ksa402"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="coffee-card"
-        title="Support development"
-      >
-        <div class="coffee-icon">☕</div>
-        <div class="coffee-text">
-          <span class="coffee-title">Enjoying the extension?</span>
-          <span class="coffee-sub">Buy me a coffee to support updates</span>
+        <div class="between" style="margin-top: 12px">
+          <span class="hint"><span data-t="shortcut"></span> <kbd>Alt + Shift + D</kbd></span>
+          <button class="link" type="button" id="reset-btn" data-t="reset"></button>
         </div>
-        <div class="coffee-arrow">↗</div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <a data-ui="support" target="_blank" rel="noopener">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3" />
+        </svg>
+        <span data-ui="support-text"></span>
       </a>
+      <span data-ui="version"></span>
+    </footer>
 
-      <!-- Footer / Shortcut Hint -->
-      <footer class="footer">
-        <div class="shortcut-tip">
-          <span>Shortcut:</span>
-          <kbd class="kbd-badge">Alt + Shift + D</kbd>
-        </div>
-        <button class="reset-btn" id="reset-btn">Reset Defaults</button>
-      </footer>
-    </div>
-
+    <script src="../shared/ui.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

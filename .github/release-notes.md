@@ -1,3 +1,15 @@
+## الجديد
+
+- تصميم موحد جديد، بالعربية والإنجليزية، ويتبع الوضع الفاتح أو الداكن في جهازك.
+- الزر السريع والرسائل داخل الصفحة بنفس التصميم وبلغتك.
+- إصلاح: النافذة كانت أحياناً لا ترى العرض المشارك داخل إطار فرعي.
+
+## What's new
+
+- New shared design, in Arabic and English, following your light or dark system theme.
+- The on-page button and message share the design and your language.
+- Fixed: the popup could miss shared content shown inside a frame.
+
 ## التثبيت
 
 1. نزّل ملف zip من الأسفل وفك ضغطه في مجلد ثابت (لا تحذفه بعد التثبيت).

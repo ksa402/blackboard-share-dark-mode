@@ -16,6 +16,23 @@
 
   let toastTimeout = null;
 
+  const WORDS = {
+    ar: {
+      enabled: 'تم تفعيل الوضع الداكن',
+      disabled: 'تم إيقاف الوضع الداكن',
+      turnOn: 'تفعيل الوضع الداكن للعرض',
+      turnOff: 'إيقاف الوضع الداكن للعرض',
+    },
+    en: {
+      enabled: 'Dark mode on',
+      disabled: 'Dark mode off',
+      turnOn: 'Turn on dark mode for the shared content',
+      turnOff: 'Turn off dark mode for the shared content',
+    },
+  };
+  // the language picked in the popup, otherwise the browser's
+  let language = (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+
   // Selectors targeting instructor's screen share, presentation slides, and whiteboards
   const SCREEN_SHARE_SELECTORS = [
     'canvas[data-appshare-surface="remote-canvas"]',
@@ -291,14 +308,14 @@
     btn.style.display = 'inline-flex';
 
     // Rewriting the icon is a DOM change that the page observer sees, so only do it on a real change
-    const shown = state.enabled ? 'on' : 'off';
+    const shown = `${state.enabled ? 'on' : 'off'}-${language}`;
     if (btn.dataset.state === shown) return;
     btn.dataset.state = shown;
 
     if (state.enabled) {
       btn.classList.add('active');
-      btn.setAttribute('title', 'Disable Screen Dark Mode (Alt+Shift+D)');
-      btn.setAttribute('aria-label', 'Disable Screen Dark Mode');
+      btn.setAttribute('title', `${WORDS[language].turnOff} (Alt+Shift+D)`);
+      btn.setAttribute('aria-label', WORDS[language].turnOff);
       btn.innerHTML = `
         <svg viewBox="0 0 24 24">
           <!-- Sun Icon for switching to light -->
@@ -315,8 +332,8 @@
       `;
     } else {
       btn.classList.remove('active');
-      btn.setAttribute('title', 'Enable Screen Dark Mode (Alt+Shift+D)');
-      btn.setAttribute('aria-label', 'Enable Screen Dark Mode');
+      btn.setAttribute('title', `${WORDS[language].turnOn} (Alt+Shift+D)`);
+      btn.setAttribute('aria-label', WORDS[language].turnOn);
       btn.innerHTML = `
         <svg viewBox="0 0 24 24">
           <!-- Moon Icon for switching to dark -->
@@ -327,16 +344,21 @@
   }
 
   // Show unobtrusive notification toast
-  function showToast(message, icon = '🌙') {
+  function showToast(message) {
+    // every frame hears the shortcut; one message is enough
+    if (window !== window.top) return;
     let toast = document.getElementById('bb-dm-toast');
     if (!toast) {
       toast = document.createElement('div');
       toast.id = 'bb-dm-toast';
       toast.className = 'bb-dm-toast';
+      toast.setAttribute('role', 'status');
       document.body.appendChild(toast);
     }
 
-    toast.innerHTML = `<span class="toast-icon">${icon}</span><span>${message}</span>`;
+    toast.textContent = message;
+    toast.dir = language === 'ar' ? 'rtl' : 'ltr';
+    toast.classList.toggle('is-on', state.enabled);
     toast.classList.add('show');
 
     if (toastTimeout) {
@@ -415,11 +437,7 @@
     // Apply dark mode immediately to DOM without waiting for storage callback
     applyDarkMode();
 
-    if (state.enabled) {
-      showToast('Screen Dark Mode: Enabled', '🌙');
-    } else {
-      showToast('Screen Dark Mode: Disabled', '☀️');
-    }
+    showToast(WORDS[language][state.enabled ? 'enabled' : 'disabled']);
 
     // Persist asynchronously via safe storage
     safeSetStorage({ enabled: state.enabled });
@@ -560,7 +578,8 @@
 
   // Load saved settings with safe fallback
   function loadSettings() {
-    safeGetStorage(['enabled', 'mode', 'brightness', 'contrast', 'showQuickButton'], (res) => {
+    safeGetStorage(['enabled', 'mode', 'brightness', 'contrast', 'showQuickButton', 'uiLang'], (res) => {
+      if (WORDS[res?.uiLang]) language = res.uiLang;
       if (res && res.enabled !== undefined) state.enabled = res.enabled;
       if (res && res.mode !== undefined) state.mode = res.mode;
       if (res && res.brightness !== undefined) state.brightness = res.brightness;
@@ -578,6 +597,7 @@
     if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.onChanged) {
       chrome.storage.onChanged.addListener((changes, area) => {
         if (area === 'local') {
+          if (WORDS[changes.uiLang?.newValue]) language = changes.uiLang.newValue;
           if (changes.enabled !== undefined) state.enabled = changes.enabled.newValue;
           if (changes.mode !== undefined) state.mode = changes.mode.newValue;
           if (changes.brightness !== undefined) state.brightness = changes.brightness.newValue;
@@ -602,14 +622,19 @@
           injectQuickButton();
           sendResponse({ success: true });
         } else if (request.action === 'getStatus') {
-          sendResponse({
-            isSharing: isScreenShareActive(),
-            enabled: state.enabled,
-            mode: state.mode,
-            brightness: state.brightness,
-            contrast: state.contrast,
-            showQuickButton: state.showQuickButton,
-          });
+          const reply = () =>
+            sendResponse({
+              isSharing: isScreenShareActive(),
+              enabled: state.enabled,
+              mode: state.mode,
+              brightness: state.brightness,
+              contrast: state.contrast,
+              showQuickButton: state.showQuickButton,
+            });
+          if (isScreenShareActive()) reply();
+          else if (window === window.top)
+            setTimeout(reply, 300); // give a frame that shows something the chance to answer first
+          else return false;
         }
         return true;
       });
