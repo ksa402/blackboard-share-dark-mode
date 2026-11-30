@@ -1,0 +1,79 @@
+<div align="center">
+
+<img src="src/icons/icon128.png" width="96" alt="">
+
+# Blackboard Screen Share Dark Mode
+
+Dark mode for the instructor's screen share, slides and whiteboard in Blackboard Collaborate Ultra.
+
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/bgbneaholdiklmfpolmnpihgongindgi)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/ksa402)
+
+</div>
+
+> **بالعربية:** وضع داكن لمشاركة شاشة المحاضر والعروض والسبورة في Blackboard Collaborate Ultra.
+
+![Screenshot](store/screenshot_2_before_after.png)
+
+## Features
+
+- Darkens only the shared content, leaving the rest of the interface unchanged
+- Three filter modes: smart invert, pure invert and monochrome
+- Brightness and contrast sliders
+- Draggable on-page toggle button
+- Keyboard shortcut: `Alt` + `Shift` + `D`
+
+## Install
+
+Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/bgbneaholdiklmfpolmnpihgongindgi).
+
+To run it from source:
+
+1. Clone this repository.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Choose **Load unpacked** and select the `src` folder.
+
+> The code here may be newer than the version in the store.
+
+## Usage
+
+1. Join a Collaborate Ultra session.
+2. Turn dark mode on from the toolbar popup, the on-page button or the shortcut.
+
+## Permissions and privacy
+
+| Access | Why |
+| --- | --- |
+| `storage` | Saves your settings |
+| `activeTab` | Talks to the current tab from the popup |
+| `*.bbcollab.com, *.blackboard.com` | Applies the filter on Blackboard pages |
+
+Settings stay in your browser. The extension makes no network requests of its own.
+
+## Project structure
+
+```text
+src/                 # the extension itself
+├── manifest.json
+├── background/      # background service worker
+├── content/         # scripts and styles that run on the page
+├── icons/           # extension icons
+├── popup/           # toolbar popup
+store/               # Chrome Web Store images
+tools/package.py     # builds the store upload
+```
+
+## Development
+
+```sh
+npm install
+npm run lint
+npm run format
+npm run package    # creates dist/<name>-<version>.zip
+```
+
+## Support
+
+If this saves you time, you can [buy me a coffee](https://buymeacoffee.com/ksa402).
+
+This is an independent project, not affiliated with or endorsed by Blackboard.
