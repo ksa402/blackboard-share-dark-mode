@@ -1,4 +1,6 @@
-/* content/content.css - Blackboard Collaborate Screen & File Share Dark Mode */
+/**
+ * Blackboard Screen Share Dark Mode: styles injected into the page.
+ */
 
 :root {
   --bb-dm-filter: invert(1) hue-rotate(180deg) contrast(95%) brightness(95%);

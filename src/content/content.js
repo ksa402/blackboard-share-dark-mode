@@ -1,4 +1,6 @@
-// content/content.js - Blackboard Collaborate Screen & File Share Dark Mode
+/**
+ * Blackboard Screen Share Dark Mode: content script.
+ */
 
 (function () {
   'use strict';

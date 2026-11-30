@@ -1,4 +1,6 @@
-// background/background.js - Service Worker
+/**
+ * Blackboard Screen Share Dark Mode: background service worker.
+ */
 
 const DEFAULT_SETTINGS = {
   enabled: false,

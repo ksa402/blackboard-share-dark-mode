@@ -1,4 +1,6 @@
-// popup/popup.js - Controller for Extension Popup
+/**
+ * Blackboard Screen Share Dark Mode: toolbar popup logic.
+ */
 
 document.addEventListener('DOMContentLoaded', () => {
   const enableToggle = document.getElementById('enable-toggle');
