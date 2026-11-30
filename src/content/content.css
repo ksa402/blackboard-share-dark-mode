@@ -1,0 +1,166 @@
+/* content/content.css - Blackboard Collaborate Screen & File Share Dark Mode */
+
+:root {
+  --bb-dm-filter: invert(1) hue-rotate(180deg) contrast(95%) brightness(95%);
+  --bb-dm-bg: #121212;
+}
+
+/* 1. AppShare & Whiteboard: Remote Screen Share Canvas, Video & Direct Whiteboards */
+[data-bb-dm-active="true"] canvas[data-appshare-surface="remote-canvas"],
+[data-bb-dm-active="true"] canvas[id*="ZOOM_SDK_SHARE_CANVAS"],
+[data-bb-dm-active="true"] [data-testid="resizable-content"] canvas,
+[data-bb-dm-active="true"] [data-testid="resizable-content__inner"] canvas,
+[data-bb-dm-active="true"] [data-testid="resizable-content__inner"] > canvas,
+[data-bb-dm-active="true"] [data-testid="resizable-content__inner"] > video,
+[data-bb-dm-active="true"] [data-testid="resizable-content__inner"] video-player-container video,
+[data-bb-dm-active="true"] canvas.whiteboard-canvas,
+[data-bb-dm-active="true"] canvas[class*="whiteboard"],
+[data-bb-dm-active="true"] #pspdfkit-whiteboard-wrap canvas,
+[data-bb-dm-active="true"] .whiteboard-wrapper canvas,
+canvas.bb-dm-forced-filter {
+  filter: var(--bb-dm-filter) !important;
+  transition: filter 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* 2. FileShare (PSPDFKit): Slide Page ONLY (Preserve zoom tools, notes, and toolbars) */
+[data-bb-dm-active="true"] section[class*="PSPDFKit-Page"],
+[data-bb-dm-active="true"] section.PSPDFKit-Page,
+[data-bb-dm-active="true"] [data-page-index],
+[data-bb-dm-active="true"] .whiteboard-canvas {
+  filter: var(--bb-dm-filter) !important;
+  transition: filter 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* 3. Dark Background for Outer Containers (Perimeter margins only - NOT the slide) */
+[data-bb-dm-active="true"] [data-testid="resizable-content"],
+[data-bb-dm-active="true"] [data-testid="resizable-content__inner"],
+[data-bb-dm-active="true"] .makeStylesouter-0-2-45,
+[data-bb-dm-active="true"] .makeStylesinner-0-2-46,
+[data-bb-dm-active="true"] #pspdfkit-whiteboard-wrap,
+[data-bb-dm-active="true"] .whiteboard-wrapper,
+[data-bb-dm-active="true"] .pdf-viewer,
+[data-bb-dm-active="true"] .PSPDFKit-Container,
+[data-bb-dm-active="true"] div[class*="PSPDFKit-Scroll"],
+[data-bb-dm-active="true"] div[class*="PSPDFKit-Viewport"],
+[data-bb-dm-active="true"] div[data-testid="viewport"],
+[data-bb-dm-active="true"] .PSPDFKit-Scroll,
+[data-bb-dm-active="true"] .PSPDFKit-Viewport,
+[data-bb-dm-active="true"] .content-container.is-pspdfkit,
+[data-bb-dm-active="true"] #content-resize-container {
+  background-color: var(--bb-dm-bg) !important;
+  transition: background-color 0.25s ease !important;
+}
+
+/* 4. STRICT PROTECTION: Protect cameras, participants, avatars, zoom tools, notes, and menus */
+[data-testid*="remote-video"],
+[data-testid="local-video"],
+[data-testid="pip-container"],
+.makeStylespipMode-0-2-75,
+.makeStylesvideosRoot-0-2-76,
+.side-panels,
+.session-menu,
+.content-controls,
+[data-testid="session-controls"],
+.main-content .content-controls,
+.PSPDFKit-Toolbar,
+div[class*="PSPDFKit-Toolbar"],
+div[class*="PSPDFKit-Header"],
+div[class*="PSPDFKit-Sidebar"],
+div[class*="PSPDFKit-Floating-Controls"],
+div[class*="PSPDFKit-Annotation"],
+[class*="PSPDFKit-Note"],
+[role="toolbar"] {
+  filter: none !important;
+}
+
+/* 5. On-Screen Quick Toggle Button */
+.bb-dm-quick-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background-color: rgba(30, 30, 30, 0.85) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  margin: 0 4px !important;
+  padding: 0 !important;
+  outline: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(4px) !important;
+  transition: all 0.2s ease !important;
+  z-index: 10000 !important;
+}
+
+.bb-dm-quick-btn:hover {
+  background-color: rgba(55, 55, 55, 0.95) !important;
+  transform: scale(1.08) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.bb-dm-quick-btn:active {
+  transform: scale(0.95) !important;
+}
+
+.bb-dm-quick-btn.active {
+  background-color: #6366f1 !important; /* Indigo accent */
+  color: #ffffff !important;
+  border-color: #818cf8 !important;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.5) !important;
+}
+
+.bb-dm-quick-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+  fill: currentColor !important;
+  pointer-events: none !important;
+}
+
+/* 6. Floating button when content-controls is missing or hidden (ALWAYS on top) */
+.bb-dm-floating-btn {
+  position: fixed !important;
+  top: 75px !important;
+  right: 20px !important;
+  z-index: 2147483647 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.25) !important;
+  touch-action: none !important;
+  user-select: none !important;
+}
+
+/* 7. Toast Notification on Screen */
+.bb-dm-toast {
+  position: fixed !important;
+  bottom: 80px !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(20px) !important;
+  background-color: rgba(20, 20, 25, 0.92) !important;
+  color: #ffffff !important;
+  padding: 10px 20px !important;
+  border-radius: 30px !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2px !important;
+  direction: ltr !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(8px) !important;
+  z-index: 999999 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28) !important;
+}
+
+.bb-dm-toast.show {
+  opacity: 1 !important;
+  transform: translateX(-50%) translateY(0) !important;
+}
+
+.bb-dm-toast .toast-icon {
+  font-size: 18px !important;
+  line-height: 1 !important;
+}
