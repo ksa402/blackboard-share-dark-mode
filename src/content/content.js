@@ -11,7 +11,7 @@
     mode: 'smart', // 'smart' | 'invert' | 'monochrome'
     brightness: 95,
     contrast: 95,
-    showQuickButton: true
+    showQuickButton: true,
   };
 
   let toastTimeout = null;
@@ -39,7 +39,7 @@
     'section[class*="PSPDFKit-Page"]',
     '[data-page-index]',
     '.content-container.is-pspdfkit',
-    'div[data-testid="viewport"]'
+    'div[data-testid="viewport"]',
   ];
 
   // Calculate CSS filter string
@@ -67,14 +67,16 @@
       }
     }
     const resizable = document.querySelector('[data-testid="resizable-content"]');
-    const pspdfkit = document.querySelector('iframe[title="PSPDFKit"], #pspdfkit-whiteboard-wrap, .whiteboard-wrapper, section.PSPDFKit-Page, [data-page-index]');
+    const pspdfkit = document.querySelector(
+      'iframe[title="PSPDFKit"], #pspdfkit-whiteboard-wrap, .whiteboard-wrapper, section.PSPDFKit-Page, [data-page-index]',
+    );
     return !!(resizable || pspdfkit);
   }
 
   // Manage PSPDFKit presentation & whiteboard iframes (Deep injection into iframe document)
   function applyToPSPDFKitIframes(filterStr) {
     const iframes = document.querySelectorAll(
-      'iframe[title="PSPDFKit"], .PSPDFKit-Container iframe, #pspdfkit-whiteboard-wrap iframe, .whiteboard-wrapper iframe, .pdf-viewer iframe, div[class*="PSPDFKit"] iframe'
+      'iframe[title="PSPDFKit"], .PSPDFKit-Container iframe, #pspdfkit-whiteboard-wrap iframe, .whiteboard-wrapper iframe, .pdf-viewer iframe, div[class*="PSPDFKit"] iframe',
     );
 
     iframes.forEach((iframe) => {
@@ -133,7 +135,9 @@
           }
 
           // Direct filter on current slide page elements for instant response
-          const pages = doc.querySelectorAll('section.PSPDFKit-Page, section[class*="PSPDFKit-Page"], [data-page-index]');
+          const pages = doc.querySelectorAll(
+            'section.PSPDFKit-Page, section[class*="PSPDFKit-Page"], [data-page-index]',
+          );
           pages.forEach((p) => {
             if (p.style.filter !== filterStr) {
               p.style.setProperty('filter', filterStr, 'important');
@@ -156,7 +160,9 @@
                 if (currentStyle.textContent !== latestCss) {
                   currentStyle.textContent = latestCss;
                 }
-                const currentPages = doc.querySelectorAll('section.PSPDFKit-Page, section[class*="PSPDFKit-Page"], [data-page-index]');
+                const currentPages = doc.querySelectorAll(
+                  'section.PSPDFKit-Page, section[class*="PSPDFKit-Page"], [data-page-index]',
+                );
                 currentPages.forEach((p) => {
                   if (p.style.filter !== currentFilter) {
                     p.style.setProperty('filter', currentFilter, 'important');
@@ -166,7 +172,7 @@
             });
             iframeObserver.observe(doc.body || doc.documentElement, {
               childList: true,
-              subtree: true
+              subtree: true,
             });
           }
         } else {
@@ -174,7 +180,9 @@
           if (styleTag) {
             styleTag.remove();
           }
-          const pages = doc.querySelectorAll('section.PSPDFKit-Page, section[class*="PSPDFKit-Page"], [data-page-index]');
+          const pages = doc.querySelectorAll(
+            'section.PSPDFKit-Page, section[class*="PSPDFKit-Page"], [data-page-index]',
+          );
           pages.forEach((p) => {
             p.style.removeProperty('filter');
           });
@@ -208,7 +216,9 @@
     });
 
     // 2. FileShare Slides & Whiteboard (if rendered directly in current document)
-    const pages = document.querySelectorAll('section.PSPDFKit-Page, section[class*="PSPDFKit-Page"], [data-page-index], .whiteboard-canvas');
+    const pages = document.querySelectorAll(
+      'section.PSPDFKit-Page, section[class*="PSPDFKit-Page"], [data-page-index], .whiteboard-canvas',
+    );
     pages.forEach((el) => {
       if (el.style.filter !== filterStr) {
         el.style.setProperty('filter', filterStr, 'important');
@@ -387,7 +397,11 @@
       for (const k of keyList) {
         const val = localStorage.getItem(`bb_dm_${k}`);
         if (val !== null) {
-          try { result[k] = JSON.parse(val); } catch (_) { result[k] = val; }
+          try {
+            result[k] = JSON.parse(val);
+          } catch (_) {
+            result[k] = val;
+          }
         }
       }
     } catch (_) {}
@@ -442,7 +456,9 @@
       const rect = el.getBoundingClientRect();
       initialLeft = rect.left;
       initialTop = rect.top;
-      try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch (_) {}
     });
 
     el.addEventListener('pointermove', (e) => {
@@ -463,16 +479,22 @@
     el.addEventListener('pointerup', (e) => {
       if (!isDragging) return;
       isDragging = false;
-      try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+      try {
+        el.releasePointerCapture(e.pointerId);
+      } catch (_) {}
     });
 
-    el.addEventListener('click', (e) => {
-      if (hasDragged) {
-        e.stopPropagation();
-        e.preventDefault();
-        hasDragged = false;
-      }
-    }, true);
+    el.addEventListener(
+      'click',
+      (e) => {
+        if (hasDragged) {
+          e.stopPropagation();
+          e.preventDefault();
+          hasDragged = false;
+        }
+      },
+      true,
+    );
   }
 
   // Inject or position the quick toggle button in Collaborate UI
@@ -586,7 +608,7 @@
             mode: state.mode,
             brightness: state.brightness,
             contrast: state.contrast,
-            showQuickButton: state.showQuickButton
+            showQuickButton: state.showQuickButton,
           });
         }
         return true;
@@ -617,7 +639,6 @@
 
   observer.observe(document.body, {
     childList: true,
-    subtree: true
+    subtree: true,
   });
-
 })();

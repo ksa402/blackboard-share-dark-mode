@@ -7,7 +7,7 @@ const DEFAULT_SETTINGS = {
   mode: 'smart', // 'smart' | 'invert' | 'monochrome'
   brightness: 95,
   contrast: 95,
-  showQuickButton: true
+  showQuickButton: true,
 };
 
 // Initialize default settings upon installation

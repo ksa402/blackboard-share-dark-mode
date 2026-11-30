@@ -144,7 +144,7 @@ body {
 
 .slider:before {
   position: absolute;
-  content: "";
+  content: '';
   height: 19px;
   width: 19px;
   left: 2px;
@@ -188,7 +188,7 @@ input:checked + .slider:before {
   cursor: pointer;
 }
 
-.mode-card input[type="radio"] {
+.mode-card input[type='radio'] {
   position: absolute;
   opacity: 0;
 }
@@ -209,7 +209,7 @@ input:checked + .slider:before {
   border-color: rgba(255, 255, 255, 0.15);
 }
 
-.mode-card input[type="radio"]:checked + .mode-card-content {
+.mode-card input[type='radio']:checked + .mode-card-content {
   background: rgba(99, 102, 241, 0.12);
   border-color: #6366f1;
   box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
@@ -349,7 +349,7 @@ input:checked + .slider:before {
 
 .mini-slider:before {
   position: absolute;
-  content: "";
+  content: '';
   height: 14px;
   width: 14px;
   left: 2px;

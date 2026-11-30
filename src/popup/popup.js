@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mode: 'smart',
     brightness: 95,
     contrast: 95,
-    showQuickButton: true
+    showQuickButton: true,
   };
 
   // 1. Send settings update to content script in active tab
@@ -30,12 +30,14 @@ document.addEventListener('DOMContentLoaded', () => {
     chrome.storage.local.set(updatedSettings, () => {
       chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
         if (tabs[0]?.id) {
-          chrome.tabs.sendMessage(tabs[0].id, {
-            action: 'updateSettings',
-            settings: updatedSettings
-          }).catch(() => {
-            // Tab is not a Collaborate session, ignore
-          });
+          chrome.tabs
+            .sendMessage(tabs[0].id, {
+              action: 'updateSettings',
+              settings: updatedSettings,
+            })
+            .catch(() => {
+              // Tab is not a Collaborate session, ignore
+            });
         }
       });
     });
