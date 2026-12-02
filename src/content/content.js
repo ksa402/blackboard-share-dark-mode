@@ -29,9 +29,27 @@
       turnOn: 'Turn on dark mode for the shared content',
       turnOff: 'Turn off dark mode for the shared content',
     },
+    hi: {
+      enabled: 'डार्क मोड चालू',
+      disabled: 'डार्क मोड बंद',
+      turnOn: 'शेयर की गई सामग्री के लिए डार्क मोड चालू करें',
+      turnOff: 'शेयर की गई सामग्री के लिए डार्क मोड बंद करें',
+    },
+    bn: {
+      enabled: 'ডার্ক মোড চালু',
+      disabled: 'ডার্ক মোড বন্ধ',
+      turnOn: 'শেয়ার করা কনটেন্টের জন্য ডার্ক মোড চালু করুন',
+      turnOff: 'শেয়ার করা কনটেন্টের জন্য ডার্ক মোড বন্ধ করুন',
+    },
+    ur: {
+      enabled: 'ڈارک موڈ چالو',
+      disabled: 'ڈارک موڈ بند',
+      turnOn: 'شیئر کیے گئے مواد کے لیے ڈارک موڈ چالو کریں',
+      turnOff: 'شیئر کیے گئے مواد کے لیے ڈارک موڈ بند کریں',
+    },
   };
   // the language picked in the popup, otherwise the browser's
-  let language = (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+  let language = Object.keys(WORDS).find((l) => (navigator.language || '').startsWith(l)) || 'en';
 
   // Selectors targeting instructor's screen share, presentation slides, and whiteboards
   const SCREEN_SHARE_SELECTORS = [
@@ -357,7 +375,7 @@
     }
 
     toast.textContent = message;
-    toast.dir = language === 'ar' ? 'rtl' : 'ltr';
+    toast.dir = ['ar', 'ur'].includes(language) ? 'rtl' : 'ltr';
     toast.classList.toggle('is-on', state.enabled);
     toast.classList.add('show');
 

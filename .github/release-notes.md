@@ -1,11 +1,13 @@
 ## الجديد
 
+- دعم ثلاث لغات جديدة: **البنغالية والهندية والأردية** (النافذة والأزرار داخل الصفحة، والأردية من اليمين لليسار).
 - تصميم موحد جديد، بالعربية والإنجليزية، ويتبع الوضع الفاتح أو الداكن في جهازك.
 - الزر السريع والرسائل داخل الصفحة بنفس التصميم وبلغتك.
 - إصلاح: النافذة كانت أحياناً لا ترى العرض المشارك داخل إطار فرعي.
 
 ## What's new
 
+- Three new languages: **Bengali, Hindi and Urdu** (popup and on-page text; Urdu reads right to left).
 - New shared design, in Arabic and English, following your light or dark system theme.
 - The on-page button and message share the design and your language.
 - Fixed: the popup could miss shared content shown inside a frame.
