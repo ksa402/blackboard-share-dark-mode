@@ -6,7 +6,7 @@
 
 Dark mode for the instructor's screen share, slides and whiteboard in Blackboard Collaborate Ultra, live and in lecture recordings.
 
-<a href="https://chromewebstore.google.com/detail/bgbneaholdiklmfpolmnpihgongindgi"><img src="store/chrome-web-store-badge.png" width="206" alt="Available in the Chrome Web Store"></a>
+<a href="https://chromewebstore.google.com/detail/bgbneaholdiklmfpolmnpihgongindgi"><img src="store/chrome-web-store-badge.png" width="248" alt="Available in the Chrome Web Store"></a>
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/ksa402)
 
