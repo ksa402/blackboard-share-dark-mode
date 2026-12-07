@@ -13,7 +13,7 @@ Dark mode for the instructor's screen share, slides and whiteboard in Blackboard
 
 > **بالعربية:** وضع داكن لمشاركة شاشة المحاضر والعروض والسبورة في Blackboard Collaborate Ultra.
 
-![Screenshot](store/screenshot_2_before_after.png)
+![Screenshot](store/screenshot1_1280x800.png)
 
 ## Features
 
@@ -23,6 +23,8 @@ Dark mode for the instructor's screen share, slides and whiteboard in Blackboard
 - Brightness and contrast sliders
 - Draggable on-page toggle button
 - Keyboard shortcut: `Alt` + `Shift` + `D`
+
+![Screenshot](store/screenshot2_1280x800.png)
 
 ## Install
 
