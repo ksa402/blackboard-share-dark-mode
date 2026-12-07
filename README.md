@@ -4,14 +4,16 @@
 
 # Blackboard Screen Share Dark Mode
 
-Dark mode for the instructor's screen share, slides and whiteboard in Blackboard Collaborate Ultra.
+Dark mode for the instructor's screen share, slides and whiteboard in Blackboard Collaborate Ultra, live and in lecture recordings.
 
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/bgbneaholdiklmfpolmnpihgongindgi)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/ksa402)
 
 </div>
 
-> **بالعربية:** وضع داكن لمشاركة شاشة المحاضر والعروض والسبورة في Blackboard Collaborate Ultra، وفي تسجيلات المحاضرات.
+> **بالعربية:** وضع داكن لمشاركة شاشة المحاضر والعروض والسبورة في Blackboard Collaborate Ultra، في المحاضرة المباشرة وفي تسجيلات المحاضرات. زر التبديل يظهر فقط داخل المحاضرة أو التسجيل.
+>
+> لتنزيل تسجيلات المحاضرات نفسها كفيديو، استخدم إضافة [Course Files Downloader](https://github.com/ksa402/blackboard-bulk-downloader).
 
 ![Screenshot](store/screenshot1_1280x800.png)
 
@@ -19,7 +21,7 @@ Dark mode for the instructor's screen share, slides and whiteboard in Blackboard
 
 - 18 languages: Arabic, English, Spanish, Portuguese, French, German, Italian, Turkish, Indonesian, Filipino, Russian, Chinese, Japanese, Korean, Hindi, Bengali, Urdu and Persian; light or dark with your system
 - Darkens only the shared content, leaving the rest of the interface unchanged
-- Works on lecture recordings too
+- **Lecture recordings too:** the recorded lecture video is darkened the same way
 - Three filter modes: smart invert, pure invert and monochrome
 - Brightness and contrast sliders
 - Draggable on-page toggle button, shown only in a session or on a recording
@@ -43,8 +45,12 @@ To run it from source:
 
 ## Usage
 
-1. Join a Collaborate Ultra session.
+1. Join a Collaborate Ultra session, or open a lecture recording.
 2. Turn dark mode on from the toolbar popup, the on-page button or the shortcut.
+
+The on-page button appears only where there is something to darken: inside a session, while something is shared, or on a recording. It no longer shows on other Blackboard pages.
+
+To save a recording as a video file, use the companion extension [Course Files Downloader for Blackboard](https://github.com/ksa402/blackboard-bulk-downloader): it adds a **Download recording** button to Collaborate recordings.
 
 ## Permissions and privacy
 
