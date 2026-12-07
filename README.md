@@ -17,7 +17,7 @@ Dark mode for the instructor's screen share, slides and whiteboard in Blackboard
 
 ## Features
 
-- One shared design in Arabic and English, light or dark with your system
+- 18 languages: Arabic, English, Spanish, Portuguese, French, German, Italian, Turkish, Indonesian, Filipino, Russian, Chinese, Japanese, Korean, Hindi, Bengali, Urdu and Persian; light or dark with your system
 - Darkens only the shared content, leaving the rest of the interface unchanged
 - Three filter modes: smart invert, pure invert and monochrome
 - Brightness and contrast sliders

@@ -47,6 +47,84 @@
       turnOn: 'شیئر کیے گئے مواد کے لیے ڈارک موڈ چالو کریں',
       turnOff: 'شیئر کیے گئے مواد کے لیے ڈارک موڈ بند کریں',
     },
+    es: {
+      enabled: 'Modo oscuro activado',
+      disabled: 'Modo oscuro desactivado',
+      turnOn: 'Activar el modo oscuro en el contenido compartido',
+      turnOff: 'Desactivar el modo oscuro en el contenido compartido',
+    },
+    pt: {
+      enabled: 'Modo escuro ativado',
+      disabled: 'Modo escuro desativado',
+      turnOn: 'Ativar o modo escuro no conteúdo compartilhado',
+      turnOff: 'Desativar o modo escuro no conteúdo compartilhado',
+    },
+    fr: {
+      enabled: 'Mode sombre activé',
+      disabled: 'Mode sombre désactivé',
+      turnOn: 'Activer le mode sombre sur le contenu partagé',
+      turnOff: 'Désactiver le mode sombre sur le contenu partagé',
+    },
+    de: {
+      enabled: 'Dunkelmodus an',
+      disabled: 'Dunkelmodus aus',
+      turnOn: 'Dunkelmodus für geteilte Inhalte einschalten',
+      turnOff: 'Dunkelmodus für geteilte Inhalte ausschalten',
+    },
+    it: {
+      enabled: 'Modalità scura attiva',
+      disabled: 'Modalità scura disattivata',
+      turnOn: 'Attiva la modalità scura sul contenuto condiviso',
+      turnOff: 'Disattiva la modalità scura sul contenuto condiviso',
+    },
+    tr: {
+      enabled: 'Karanlık mod açık',
+      disabled: 'Karanlık mod kapalı',
+      turnOn: 'Paylaşılan içerik için karanlık modu aç',
+      turnOff: 'Paylaşılan içerik için karanlık modu kapat',
+    },
+    id: {
+      enabled: 'Mode gelap aktif',
+      disabled: 'Mode gelap nonaktif',
+      turnOn: 'Aktifkan mode gelap untuk konten yang dibagikan',
+      turnOff: 'Matikan mode gelap untuk konten yang dibagikan',
+    },
+    fil: {
+      enabled: 'Naka-on ang dark mode',
+      disabled: 'Naka-off ang dark mode',
+      turnOn: 'I-on ang dark mode sa ibinahaging content',
+      turnOff: 'I-off ang dark mode sa ibinahaging content',
+    },
+    ru: {
+      enabled: 'Тёмный режим включён',
+      disabled: 'Тёмный режим выключен',
+      turnOn: 'Включить тёмный режим для показа',
+      turnOff: 'Выключить тёмный режим для показа',
+    },
+    zh: {
+      enabled: '深色模式已开启',
+      disabled: '深色模式已关闭',
+      turnOn: '为共享内容开启深色模式',
+      turnOff: '为共享内容关闭深色模式',
+    },
+    ja: {
+      enabled: 'ダークモード オン',
+      disabled: 'ダークモード オフ',
+      turnOn: '共有コンテンツのダークモードをオンにする',
+      turnOff: '共有コンテンツのダークモードをオフにする',
+    },
+    ko: {
+      enabled: '다크 모드 켜짐',
+      disabled: '다크 모드 꺼짐',
+      turnOn: '공유 콘텐츠에 다크 모드 켜기',
+      turnOff: '공유 콘텐츠에 다크 모드 끄기',
+    },
+    fa: {
+      enabled: 'حالت تیره روشن شد',
+      disabled: 'حالت تیره خاموش شد',
+      turnOn: 'روشن کردن حالت تیره برای محتوای اشتراکی',
+      turnOff: 'خاموش کردن حالت تیره برای محتوای اشتراکی',
+    },
   };
   // the language picked in the popup, otherwise the browser's
   let language = Object.keys(WORDS).find((l) => (navigator.language || '').startsWith(l)) || 'en';
@@ -375,7 +453,7 @@
     }
 
     toast.textContent = message;
-    toast.dir = ['ar', 'ur'].includes(language) ? 'rtl' : 'ltr';
+    toast.dir = ['ar', 'ur', 'fa'].includes(language) ? 'rtl' : 'ltr';
     toast.classList.toggle('is-on', state.enabled);
     toast.classList.add('show');
 
