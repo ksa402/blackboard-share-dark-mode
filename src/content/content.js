@@ -141,6 +141,9 @@
     'canvas[class*="whiteboard"]',
     '#pspdfkit-whiteboard-wrap canvas',
     '.whiteboard-wrapper canvas',
+    // Recordings: the lecture plays as one video
+    '.recording-player video.vjs-tech',
+    '#playback-video-playback-video video',
     // PSPDFKit (Presentation Slides & Whiteboard)
     'iframe[title="PSPDFKit"]',
     '.PSPDFKit-Container iframe',
@@ -320,7 +323,9 @@
       canvas.whiteboard-canvas,
       canvas[class*="whiteboard"],
       #pspdfkit-whiteboard-wrap canvas,
-      .whiteboard-wrapper canvas
+      .whiteboard-wrapper canvas,
+      .recording-player video.vjs-tech,
+      #playback-video-playback-video video
     `);
     appshareElements.forEach((el) => {
       if (el.style.filter !== filterStr) {
@@ -354,6 +359,8 @@
       canvas[class*="whiteboard"],
       #pspdfkit-whiteboard-wrap canvas,
       .whiteboard-wrapper canvas,
+      .recording-player video.vjs-tech,
+      #playback-video-playback-video video,
       iframe[title="PSPDFKit"],
       .PSPDFKit-Container iframe,
       #pspdfkit-whiteboard-wrap iframe,
@@ -618,6 +625,14 @@
     // Only inject button in top-level window
     if (window !== window.top) return;
 
+    const controlsContainer = document.querySelector('.content-controls');
+    const inSession = controlsContainer && isElementVisible(controlsContainer);
+    const collaborate = /(^|\.)bbcollab\.com$/.test(location.hostname);
+    if (!collaborate || (!inSession && !isScreenShareActive())) {
+      document.getElementById('bb-dm-quick-toggle')?.remove();
+      return;
+    }
+
     let btn = document.getElementById('bb-dm-quick-toggle');
 
     if (!btn) {
@@ -634,10 +649,8 @@
       makeDraggable(btn);
     }
 
-    const controlsContainer = document.querySelector('.content-controls');
-
     // ONLY insert into controlsContainer if it is ACTUALLY visible on screen
-    if (controlsContainer && isElementVisible(controlsContainer)) {
+    if (inSession) {
       if (btn.parentElement !== controlsContainer) {
         btn.classList.remove('bb-dm-floating-btn');
         btn.style.left = '';

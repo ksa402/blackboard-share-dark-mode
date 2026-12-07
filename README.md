@@ -11,7 +11,7 @@ Dark mode for the instructor's screen share, slides and whiteboard in Blackboard
 
 </div>
 
-> **بالعربية:** وضع داكن لمشاركة شاشة المحاضر والعروض والسبورة في Blackboard Collaborate Ultra.
+> **بالعربية:** وضع داكن لمشاركة شاشة المحاضر والعروض والسبورة في Blackboard Collaborate Ultra، وفي تسجيلات المحاضرات.
 
 ![Screenshot](store/screenshot1_1280x800.png)
 
@@ -19,9 +19,10 @@ Dark mode for the instructor's screen share, slides and whiteboard in Blackboard
 
 - 18 languages: Arabic, English, Spanish, Portuguese, French, German, Italian, Turkish, Indonesian, Filipino, Russian, Chinese, Japanese, Korean, Hindi, Bengali, Urdu and Persian; light or dark with your system
 - Darkens only the shared content, leaving the rest of the interface unchanged
+- Works on lecture recordings too
 - Three filter modes: smart invert, pure invert and monochrome
 - Brightness and contrast sliders
-- Draggable on-page toggle button
+- Draggable on-page toggle button, shown only in a session or on a recording
 - Keyboard shortcut: `Alt` + `Shift` + `D`
 
 ![Screenshot](store/screenshot2_1280x800.png)

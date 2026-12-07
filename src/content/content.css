@@ -19,6 +19,8 @@
 [data-bb-dm-active='true'] canvas[class*='whiteboard'],
 [data-bb-dm-active='true'] #pspdfkit-whiteboard-wrap canvas,
 [data-bb-dm-active='true'] .whiteboard-wrapper canvas,
+[data-bb-dm-active='true'] .recording-player video.vjs-tech,
+[data-bb-dm-active='true'] #playback-video-playback-video video,
 canvas.bb-dm-forced-filter {
   filter: var(--bb-dm-filter) !important;
   transition: filter 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
